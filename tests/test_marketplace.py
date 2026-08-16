@@ -61,6 +61,30 @@ class MarketplaceTests(unittest.TestCase):
             self.assertFalse((project / ".agents").exists())
             self.assertFalse((project / ".claude").exists())
 
+    def test_installer_preflights_all_destinations(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            self.run_script(
+                "scripts/install.py",
+                "--harness",
+                "codex",
+                "--scope",
+                "project",
+                "--project-root",
+                str(project),
+            )
+            self.run_script(
+                "scripts/install.py",
+                "--harness",
+                "both",
+                "--scope",
+                "project",
+                "--project-root",
+                str(project),
+                expected=2,
+            )
+            self.assertFalse((project / ".claude").exists())
+
     def test_skill_helpers(self) -> None:
         skill_scripts = ROOT / "plugins" / "build-market-ready-docs" / "skills" / "build-market-ready-docs" / "scripts"
         with tempfile.TemporaryDirectory() as temporary:

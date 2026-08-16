@@ -92,15 +92,18 @@ def install(args: argparse.Namespace) -> int:
     if args.dry_run:
         return 0
 
+    conflicts = [destination for _, destination in planned if destination.exists()]
+    if conflicts and not args.force:
+        for destination in conflicts:
+            print(
+                f"install.py: destination exists (use --force to replace): {destination}",
+                file=sys.stderr,
+            )
+        return 2
+
     for _, destination in planned:
         destination.parent.mkdir(parents=True, exist_ok=True)
         if destination.exists():
-            if not args.force:
-                print(
-                    f"install.py: destination exists (use --force to replace): {destination}",
-                    file=sys.stderr,
-                )
-                return 2
             safe_replace(destination, destination.parent)
         shutil.copytree(source, destination)
 
