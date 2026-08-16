@@ -1,0 +1,41 @@
+{
+  "name": "build-market-ready-docs",
+  "version": "0.1.0",
+  "description": "Research, position, build, and verify trustworthy product documentation that helps buyers decide and users succeed.",
+  "author": {
+    "name": "keiken-shin",
+    "url": "https://github.com/keiken-shin"
+  },
+  "homepage": "https://github.com/keiken-shin/oogways-way#build-market-ready-docs",
+  "repository": "https://github.com/keiken-shin/oogways-way",
+  "license": "Apache-2.0",
+  "keywords": [
+    "documentation",
+    "market-research",
+    "positioning",
+    "technical-writing",
+    "developer-docs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Build Market-Ready Docs",
+    "shortDescription": "Research, position, and ship trustworthy product docs.",
+    "longDescription": "Turn current product truth and market evidence into a complete documentation system spanning positioning, marketing pages, user guides, developer reference, visual proof, and verification.",
+    "developerName": "keiken-shin",
+    "category": "Productivity",
+    "capabilities": [
+      "Research",
+      "Write",
+      "Code"
+    ],
+    "websiteURL": "https://github.com/keiken-shin/oogways-way",
+    "defaultPrompt": [
+      "Create a market-ready documentation system for this product.",
+      "Audit these docs and refresh stale claims and visuals.",
+      "Research the market and sharpen this product's positioning."
+    ],
+    "brandColor": "#315B46",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

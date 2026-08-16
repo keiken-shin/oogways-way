@@ -1,0 +1,141 @@
+<p align="center">
+  <img src="assets/readme-banner.png" alt="oogways-way — portable skills for thoughtful agents" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/keiken-shin/oogways-way/actions/workflows/validate.yml"><img alt="Validation" src="https://github.com/keiken-shin/oogways-way/actions/workflows/validate.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-315B46"></a>
+  <img alt="Codex compatible" src="https://img.shields.io/badge/Codex-compatible-E9DFC3">
+  <img alt="Claude Code compatible" src="https://img.shields.io/badge/Claude_Code-compatible-D99A2B">
+</p>
+
+# oogways-way
+
+A personal marketplace of portable, carefully built agent skills. Add the repository once, then install only the plugins you need.
+
+The repository carries native catalogs and manifests for both Codex and Claude Code. Each plugin is self-contained, independently versioned, and normally contains one skill.
+
+## Skill catalog
+
+| Plugin | What it does | Version | Runtime |
+|---|---|---:|---|
+| [`build-market-ready-docs`](plugins/build-market-ready-docs/skills/build-market-ready-docs/SKILL.md) | Researches a market, establishes defensible positioning, and creates or refreshes trustworthy marketing, user, and developer documentation with current visual proof and layered QA. | `0.1.0` | Python 3 for optional helpers; standard library only |
+
+## Install with Codex
+
+Add the marketplace:
+
+```bash
+codex plugin marketplace add keiken-shin/oogways-way
+```
+
+Install the plugin:
+
+```bash
+codex plugin add build-market-ready-docs@oogways-way
+```
+
+You can also start Codex and use `/plugins` to browse the `oogways-way` marketplace. Start a new Codex session after installation so the skill is loaded.
+
+To refresh the marketplace later:
+
+```bash
+codex plugin marketplace upgrade oogways-way
+codex plugin add build-market-ready-docs@oogways-way
+```
+
+## Install with Claude Code
+
+Add the marketplace at user scope:
+
+```bash
+claude plugin marketplace add keiken-shin/oogways-way --scope user
+```
+
+Install the plugin:
+
+```bash
+claude plugin install build-market-ready-docs@oogways-way --scope user
+```
+
+For a shared project installation, run both commands with `--scope project`. For a machine-local project installation that is not committed, use `--scope local`.
+
+Refresh and update later:
+
+```bash
+claude plugin marketplace update oogways-way
+claude plugin update build-market-ready-docs@oogways-way
+```
+
+Claude exposes the skill under the plugin namespace:
+
+```text
+/build-market-ready-docs:build-market-ready-docs
+```
+
+## Direct skill installation fallback
+
+Native marketplace installation is preferred. If a marketplace command is unavailable, the repository also includes a dependency-free Python installer for direct user or project skill installation.
+
+```bash
+# User scope for both harnesses
+python scripts/install.py --harness both --scope user
+
+# Project scope for Codex
+python scripts/install.py --harness codex --scope project --project-root /path/to/project
+
+# Preview without writing
+python scripts/install.py --harness both --scope project --dry-run
+```
+
+On Unix-like systems, use `python3` if `python` is not your Python 3 launcher. On Windows, `scripts/install.ps1` resolves `python`, `py -3`, or `python3`. The shell wrapper uses `python3` by default.
+
+Direct installation locations:
+
+| Harness | User scope | Project scope |
+|---|---|---|
+| Codex | `~/.agents/skills/<skill>` | `<project>/.agents/skills/<skill>` |
+| Claude Code | `~/.claude/skills/<skill>` | `<project>/.claude/skills/<skill>` |
+
+## Repository layout
+
+```text
+oogways-way/
+├── .agents/plugins/marketplace.json       # Codex marketplace
+├── .claude-plugin/marketplace.json        # Claude Code marketplace
+├── plugins/
+│   └── build-market-ready-docs/
+│       ├── .codex-plugin/plugin.json
+│       ├── .claude-plugin/plugin.json
+│       ├── assets/
+│       └── skills/build-market-ready-docs/
+├── scripts/                               # Portable install and validation tools
+└── tests/                                 # Cross-platform smoke tests
+```
+
+## Trust and portability
+
+- No telemetry, hosted service, authentication flow, or secrets.
+- The bundled helper scripts use only the Python standard library.
+- Market research requires a host with web browsing or web search. Without one, the skill stops at a source-needed plan rather than fabricating current claims.
+- The core skill follows the open Agent Skills layout. Harness-specific manifests live beside it and do not alter its instructions.
+- Generated branding is original and does not reproduce the Master Oogway character or other Kung Fu Panda artwork.
+
+Review every skill and script before installing it. Agent skills can instruct a harness to read files, browse, execute commands, or edit a project when the user requests those workflows; the harness's normal sandbox and approval policy still applies.
+
+## Add another skill
+
+Create one new plugin directory under `plugins/`, include both manifests, keep the skill self-contained under `skills/<skill-name>/`, and add matching entries to both marketplace catalogs. See [CONTRIBUTING.md](CONTRIBUTING.md) for the checklist.
+
+## Validate locally
+
+```bash
+python scripts/validate_marketplace.py
+python -m unittest discover -s tests -v
+claude plugin validate .
+claude plugin validate ./plugins/build-market-ready-docs
+```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

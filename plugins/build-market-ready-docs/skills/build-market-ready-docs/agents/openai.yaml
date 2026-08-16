@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Market-Ready Docs"
+  short_description: "Research, position, and ship trustworthy docs"
+  default_prompt: "Use $build-market-ready-docs to research the market and create or refresh a marketing, user, and developer documentation site."

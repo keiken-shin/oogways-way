@@ -1,0 +1,34 @@
+name: Skill request
+description: Propose a reusable skill for the marketplace.
+title: "[skill] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: What repeated task should this skill make reliable?
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Example prompts
+      description: Give at least two realistic requests that should trigger the skill.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Required tools and resources
+      description: Include network access, dependencies, scripts, references, and permissions.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ownership
+    attributes:
+      label: Ownership
+      options:
+        - label: I have the right to contribute the proposed content under Apache-2.0.
+          required: true

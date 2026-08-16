@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "oogways-way",
+  "version": "0.1.0",
+  "description": "A personal collection of portable, carefully built agent skills.",
+  "owner": {
+    "name": "keiken-shin"
+  },
+  "plugins": [
+    {
+      "name": "build-market-ready-docs",
+      "source": "./plugins/build-market-ready-docs",
+      "description": "Research, position, build, and verify trustworthy product documentation.",
+      "version": "0.1.0",
+      "author": {
+        "name": "keiken-shin"
+      },
+      "category": "productivity"
+    }
+  ]
+}
