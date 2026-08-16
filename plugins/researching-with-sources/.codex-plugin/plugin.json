@@ -1,0 +1,38 @@
+{
+  "name": "researching-with-sources",
+  "version": "0.1.0",
+  "description": "Research trustworthy answers with explicit source tiers, calibrated claims, and transparent coverage gaps.",
+  "author": {
+    "name": "keiken-shin",
+    "url": "https://github.com/keiken-shin"
+  },
+  "homepage": "https://github.com/keiken-shin/oogways-way#researching-with-sources",
+  "repository": "https://github.com/keiken-shin/oogways-way",
+  "license": "Apache-2.0",
+  "keywords": [
+    "research",
+    "sources",
+    "citations",
+    "evidence",
+    "fact-checking"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Researching With Sources",
+    "shortDescription": "Research trustworthy answers with source-aware claims.",
+    "longDescription": "Produce defensible internet research by ranking source quality, tracing important numbers to primary evidence, matching claim strength to source strength, and naming inaccessible or unresolved evidence.",
+    "developerName": "keiken-shin",
+    "category": "Productivity",
+    "capabilities": [
+      "Research",
+      "Browse",
+      "Cite"
+    ],
+    "websiteURL": "https://github.com/keiken-shin/oogways-way",
+    "defaultPrompt": [
+      "Research this topic and give me a source-weighted answer.",
+      "Trace this number back to the strongest available primary source.",
+      "Compare these options using independent evidence and explicit caveats."
+    ]
+  }
+}

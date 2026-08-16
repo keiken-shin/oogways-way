@@ -61,6 +61,25 @@ class MarketplaceTests(unittest.TestCase):
             self.assertFalse((project / ".agents").exists())
             self.assertFalse((project / ".claude").exists())
 
+    def test_researching_with_sources_installer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            self.run_script(
+                "scripts/install.py",
+                "--harness",
+                "both",
+                "--scope",
+                "project",
+                "--project-root",
+                str(project),
+                "--plugin",
+                "researching-with-sources",
+            )
+            for parent in (project / ".agents" / "skills", project / ".claude" / "skills"):
+                skill = parent / "researching-with-sources"
+                self.assertTrue((skill / "SKILL.md").is_file())
+                self.assertTrue((skill / "agents" / "openai.yaml").is_file())
+
     def test_installer_preflights_all_destinations(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)

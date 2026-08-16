@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-SUPPORTED_PLUGINS = ("build-market-ready-docs",)
+SUPPORTED_PLUGINS = ("build-market-ready-docs", "researching-with-sources")
 
 
 def parse_args() -> argparse.Namespace:

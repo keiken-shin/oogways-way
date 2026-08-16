@@ -1,0 +1,4 @@
+interface:
+  display_name: "Researching With Sources"
+  short_description: "Research with source-aware claims and caveats"
+  default_prompt: "Use $researching-with-sources to research this topic, weight the evidence by source quality, and name any unresolved gaps."

@@ -20,6 +20,7 @@ The repository carries native catalogs and manifests for both Codex and Claude C
 | Plugin | What it does | Version | Runtime |
 |---|---|---:|---|
 | [`build-market-ready-docs`](plugins/build-market-ready-docs/skills/build-market-ready-docs/SKILL.md) | Researches a market, establishes defensible positioning, and creates or refreshes trustworthy marketing, user, and developer documentation with current visual proof and layered QA. | `0.1.0` | Python 3 for optional helpers; standard library only |
+| [`researching-with-sources`](plugins/researching-with-sources/skills/researching-with-sources/SKILL.md) | Produces trustworthy internet research by weighting source quality, tracing important numbers, calibrating claim strength, and naming unresolved evidence gaps. | `0.1.0` | No runtime dependencies |
 
 ## Install with Codex
 
@@ -33,6 +34,7 @@ Install the plugin:
 
 ```bash
 codex plugin add build-market-ready-docs@oogways-way
+codex plugin add researching-with-sources@oogways-way
 ```
 
 You can also start Codex and use `/plugins` to browse the `oogways-way` marketplace. Start a new Codex session after installation so the skill is loaded.
@@ -42,6 +44,7 @@ To refresh the marketplace later:
 ```bash
 codex plugin marketplace upgrade oogways-way
 codex plugin add build-market-ready-docs@oogways-way
+codex plugin add researching-with-sources@oogways-way
 ```
 
 ## Install with Claude Code
@@ -56,6 +59,7 @@ Install the plugin:
 
 ```bash
 claude plugin install build-market-ready-docs@oogways-way --scope user
+claude plugin install researching-with-sources@oogways-way --scope user
 ```
 
 For a shared project installation, run both commands with `--scope project`. For a machine-local project installation that is not committed, use `--scope local`.
@@ -65,12 +69,14 @@ Refresh and update later:
 ```bash
 claude plugin marketplace update oogways-way
 claude plugin update build-market-ready-docs@oogways-way
+claude plugin update researching-with-sources@oogways-way
 ```
 
 Claude exposes the skill under the plugin namespace:
 
 ```text
 /build-market-ready-docs:build-market-ready-docs
+/researching-with-sources:researching-with-sources
 ```
 
 ## Direct skill installation fallback
@@ -86,6 +92,9 @@ python scripts/install.py --harness codex --scope project --project-root /path/t
 
 # Preview without writing
 python scripts/install.py --harness both --scope project --dry-run
+
+# Install a specific skill directly
+python scripts/install.py --harness both --scope user --plugin researching-with-sources
 ```
 
 On Unix-like systems, use `python3` if `python` is not your Python 3 launcher. On Windows, `scripts/install.ps1` resolves `python`, `py -3`, or `python3`. The shell wrapper uses `python3` by default.
@@ -104,11 +113,15 @@ oogways-way/
 ├── .agents/plugins/marketplace.json       # Codex marketplace
 ├── .claude-plugin/marketplace.json        # Claude Code marketplace
 ├── plugins/
-│   └── build-market-ready-docs/
+│   ├── build-market-ready-docs/
+│   │   ├── .codex-plugin/plugin.json
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── assets/
+│   │   └── skills/build-market-ready-docs/
+│   └── researching-with-sources/
 │       ├── .codex-plugin/plugin.json
 │       ├── .claude-plugin/plugin.json
-│       ├── assets/
-│       └── skills/build-market-ready-docs/
+│       └── skills/researching-with-sources/
 ├── scripts/                               # Portable install and validation tools
 └── tests/                                 # Cross-platform smoke tests
 ```
@@ -134,6 +147,7 @@ python scripts/validate_marketplace.py
 python -m unittest discover -s tests -v
 claude plugin validate .
 claude plugin validate ./plugins/build-market-ready-docs
+claude plugin validate ./plugins/researching-with-sources
 ```
 
 ## License
