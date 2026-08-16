@@ -20,7 +20,7 @@ The repository carries native catalogs and manifests for both Codex and Claude C
 | Plugin | What it does | Version | Runtime |
 |---|---|---:|---|
 | [`build-market-ready-docs`](plugins/build-market-ready-docs/skills/build-market-ready-docs/SKILL.md) | Researches a market, establishes defensible positioning, and creates or refreshes trustworthy marketing, user, and developer documentation with current visual proof and layered QA. | `0.1.0` | Python 3 for optional helpers; standard library only |
-| [`researching-with-sources`](plugins/researching-with-sources/skills/researching-with-sources/SKILL.md) | Produces trustworthy internet research by weighting source quality, tracing important numbers, calibrating claim strength, and naming unresolved evidence gaps. | `0.1.0` | No runtime dependencies |
+| [`researching-with-sources`](plugins/researching-with-sources/skills/researching-with-sources/SKILL.md) | Produces trustworthy internet research by weighting source quality, tracing important numbers, calibrating claim strength, and naming unresolved evidence gaps. | `0.1.1` | No runtime dependencies |
 
 ## Install with Codex
 

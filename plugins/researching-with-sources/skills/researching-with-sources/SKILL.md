@@ -31,6 +31,11 @@ company whose product that statistic justifies.
 C and D are usable. They are not evidence *for* a claim — they are evidence the claim is
 **being made**, which is a different and often useful fact.
 
+**The tiers are your grading tool, not output vocabulary.** Never write "tier A" or "tier C" in
+the report. Say what makes the source what it is — "national-lab field measurement", "published
+by a firm that sells the report" — so a reader who has never seen this skill understands the
+weight without a legend.
+
 ## The output contract
 
 Produce these four parts, in this order.

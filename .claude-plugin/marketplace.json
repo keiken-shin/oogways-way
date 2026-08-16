@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "oogways-way",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A personal collection of portable, carefully built agent skills.",
   "owner": {
     "name": "keiken-shin"
@@ -21,7 +21,7 @@
       "name": "researching-with-sources",
       "source": "./plugins/researching-with-sources",
       "description": "Research trustworthy answers with explicit source tiers, calibrated claims, and transparent coverage gaps.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "keiken-shin"
       },
