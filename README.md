@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/keiken-shin/oogways-way/actions/workflows/validate.yml"><img alt="Validation" src="https://github.com/keiken-shin/oogways-way/actions/workflows/validate.yml/badge.svg"></a>
+  <img alt="Local validation: passing" src="assets/validation-passing.svg">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-315B46"></a>
   <img alt="Codex compatible" src="https://img.shields.io/badge/Codex-compatible-E9DFC3">
   <img alt="Claude Code compatible" src="https://img.shields.io/badge/Claude_Code-compatible-D99A2B">
