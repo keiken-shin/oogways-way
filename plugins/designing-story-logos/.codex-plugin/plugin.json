@@ -1,0 +1,37 @@
+{
+  "name": "designing-story-logos",
+  "version": "0.1.0",
+  "description": "Find the true story of a product, cut it down to a few shapes, and test the logo at real sizes.",
+  "author": {
+    "name": "keiken-shin",
+    "url": "https://github.com/keiken-shin"
+  },
+  "homepage": "https://github.com/keiken-shin/oogways-way#designing-story-logos",
+  "repository": "https://github.com/keiken-shin/oogways-way",
+  "license": "Apache-2.0",
+  "keywords": [
+    "logo",
+    "icon",
+    "favicon",
+    "branding",
+    "svg"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Designing Story Logos",
+    "shortDescription": "Logos that tell a true story in a few shapes.",
+    "longDescription": "Find what really happened behind a product, turn it into distinct logo directions, reduce each one to two or three shapes, and judge them at real sizes on light, dark, and app-tile backgrounds before showing the owner.",
+    "developerName": "keiken-shin",
+    "category": "Design",
+    "capabilities": [
+      "Design",
+      "Evaluate"
+    ],
+    "websiteURL": "https://github.com/keiken-shin/oogways-way",
+    "defaultPrompt": [
+      "Explore logo directions that tell the story of this product.",
+      "Test this logo at small sizes and design a small mark for it.",
+      "My logo ideas feel soulless. Find out why and start again."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "directing-first-starts",
+  "version": "0.1.0",
+  "description": "Design and build first launches that feel like a short film and really set the app up.",
+  "author": {
+    "name": "keiken-shin",
+    "url": "https://github.com/keiken-shin"
+  },
+  "homepage": "https://github.com/keiken-shin/oogways-way#directing-first-starts",
+  "repository": "https://github.com/keiken-shin/oogways-way",
+  "license": "Apache-2.0",
+  "keywords": [
+    "onboarding",
+    "setup",
+    "first-run",
+    "ux",
+    "welcome"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Directing First Starts",
+    "shortDescription": "First launches that are a film and a working setup.",
+    "longDescription": "Design the first launch of an app as one short film in which every page sets something up, missing programs and downloads repair themselves, and skipping, keyboard use, and reduced motion always work.",
+    "developerName": "keiken-shin",
+    "category": "Design",
+    "capabilities": [
+      "Design",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/keiken-shin/oogways-way",
+    "defaultPrompt": [
+      "Design the first launch of this app and show me a sample.",
+      "New users land on an empty screen. Build a first start.",
+      "Review this onboarding for steps that set nothing up."
+    ]
+  }
+}

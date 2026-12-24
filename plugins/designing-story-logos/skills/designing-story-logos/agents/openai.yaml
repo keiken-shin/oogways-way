@@ -1,0 +1,4 @@
+interface:
+  display_name: "Designing Story Logos"
+  short_description: "Logos that tell a true story in two or three shapes"
+  default_prompt: "Use $designing-story-logos to find the true story of this product, explore logo directions, and test them at real sizes."

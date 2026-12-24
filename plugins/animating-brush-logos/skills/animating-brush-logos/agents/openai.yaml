@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animating Brush Logos"
+  short_description: "Logo animations that draw, reveal, and stay alive"
+  default_prompt: "Use $animating-brush-logos to direct and build a brush animation for this logo that ends as the real logo."

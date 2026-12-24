@@ -1,0 +1,37 @@
+{
+  "name": "animating-brush-logos",
+  "version": "0.1.0",
+  "description": "Direct and build brush-drawn logo animations that reveal, stay alive, and end as the real logo.",
+  "author": {
+    "name": "keiken-shin",
+    "url": "https://github.com/keiken-shin"
+  },
+  "homepage": "https://github.com/keiken-shin/oogways-way#animating-brush-logos",
+  "repository": "https://github.com/keiken-shin/oogways-way",
+  "license": "Apache-2.0",
+  "keywords": [
+    "animation",
+    "logo",
+    "motion",
+    "splash",
+    "canvas"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Animating Brush Logos",
+    "shortDescription": "Logo animations that draw, reveal, and stay alive.",
+    "longDescription": "Direct a logo animation as a short film with a question, a reveal, and one surprise, then build it from a dependency-free player with frozen frames, idle blinks, dark mode, and reduced motion.",
+    "developerName": "keiken-shin",
+    "category": "Design",
+    "capabilities": [
+      "Design",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/keiken-shin/oogways-way",
+    "defaultPrompt": [
+      "Animate this logo as one brush stroke.",
+      "Build a splash animation that ends as my real logo.",
+      "Bring this mascot to life with small reactions."
+    ]
+  }
+}
