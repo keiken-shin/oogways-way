@@ -1,0 +1,8 @@
+{
+  "name": "animating-brush-logos",
+  "version": "0.1.0",
+  "description": "Direct and build brush-drawn logo animations that reveal, stay alive, and end as the real logo.",
+  "author": {
+    "name": "keiken-shin"
+  }
+}

@@ -80,6 +80,52 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertTrue((skill / "SKILL.md").is_file())
                 self.assertTrue((skill / "agents" / "openai.yaml").is_file())
 
+    def test_design_skill_installers(self) -> None:
+        expected = {
+            "designing-story-logos": "scripts/logo_sheet.py",
+            "animating-brush-logos": "assets/brush-stage.html",
+            "directing-first-starts": "SKILL.md",
+        }
+        for plugin, file in expected.items():
+            with self.subTest(plugin=plugin), tempfile.TemporaryDirectory() as temporary:
+                self.run_script(
+                    "scripts/install.py",
+                    "--harness",
+                    "both",
+                    "--scope",
+                    "project",
+                    "--project-root",
+                    temporary,
+                    "--plugin",
+                    plugin,
+                )
+                for harness in (".agents", ".claude"):
+                    self.assertTrue((Path(temporary) / harness / "skills" / plugin / file).is_file())
+
+    def test_logo_sheet(self) -> None:
+        script = str(ROOT / "plugins/designing-story-logos/skills/designing-story-logos/scripts/logo_sheet.py")
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{}</svg>'
+        line = '<path d="M4 16H28" stroke="currentColor" stroke-width="{}"/>'
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            for name, body in (
+                ("good", line.format(3)),
+                ("thin", line.format("0.3")),
+                ("busy", line.format(3) * 6 + "<text>a</text>"),
+            ):
+                (folder / f"{name}.svg").write_text(svg.format(body), encoding="utf-8")
+            (folder / "broken.svg").write_text("not an svg", encoding="utf-8")
+            sheet = str(folder / "sheet.html")
+
+            good = self.run_script(script, str(folder / "good.svg"), "--out", sheet)
+            self.assertNotIn("good.svg:", good.stdout)
+            self.assertEqual(Path(sheet).read_text(encoding="utf-8").count("<img"), 21)
+            bad = self.run_script(script, str(folder / "thin.svg"), str(folder / "busy.svg"), "--out", sheet)
+            self.assertIn("thinnest line", bad.stdout)
+            self.assertIn("7 shapes", bad.stdout)
+            self.assertIn("text needs a font", bad.stdout)
+            self.run_script(script, str(folder / "broken.svg"), "--out", sheet, expected=1)
+
     def test_installer_preflights_all_destinations(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)

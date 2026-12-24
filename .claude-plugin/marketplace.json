@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "oogways-way",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A personal collection of portable, carefully built agent skills.",
   "owner": {
     "name": "keiken-shin"
@@ -26,6 +26,36 @@
         "name": "keiken-shin"
       },
       "category": "productivity"
+    },
+    {
+      "name": "designing-story-logos",
+      "source": "./plugins/designing-story-logos",
+      "description": "Find the true story of a product, cut it down to a few shapes, and test the logo at real sizes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "keiken-shin"
+      },
+      "category": "design"
+    },
+    {
+      "name": "animating-brush-logos",
+      "source": "./plugins/animating-brush-logos",
+      "description": "Direct and build brush-drawn logo animations that reveal, stay alive, and end as the real logo.",
+      "version": "0.1.0",
+      "author": {
+        "name": "keiken-shin"
+      },
+      "category": "design"
+    },
+    {
+      "name": "directing-first-starts",
+      "source": "./plugins/directing-first-starts",
+      "description": "Design and build first launches that feel like a short film and really set the app up.",
+      "version": "0.1.0",
+      "author": {
+        "name": "keiken-shin"
+      },
+      "category": "design"
     }
   ]
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Directing First Starts"
+  short_description: "First launches that are a film and a working setup"
+  default_prompt: "Use $directing-first-starts to design the first launch of this app, show me a playable sample, and then build it."
