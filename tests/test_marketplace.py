@@ -104,7 +104,7 @@ class MarketplaceTests(unittest.TestCase):
 
     def test_logo_sheet(self) -> None:
         script = str(ROOT / "plugins/designing-story-logos/skills/designing-story-logos/scripts/logo_sheet.py")
-        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{}</svg>'
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">{}</svg>'
         line = '<path d="M4 16H28" stroke="currentColor" stroke-width="{}"/>'
         with tempfile.TemporaryDirectory() as temporary:
             folder = Path(temporary)
@@ -112,6 +112,8 @@ class MarketplaceTests(unittest.TestCase):
                 ("good", line.format(3)),
                 ("thin", line.format("0.3")),
                 ("busy", line.format(3) * 6 + "<text>a</text>"),
+                ("round", '<title>A &lt;b&gt;</title><path d="M4 4H28V28Z" fill="#000" stroke="#000" stroke-width=".3"/>'),
+                ("round-small", line.format("0.2")),
             ):
                 (folder / f"{name}.svg").write_text(svg.format(body), encoding="utf-8")
             (folder / "broken.svg").write_text("not an svg", encoding="utf-8")
@@ -124,6 +126,10 @@ class MarketplaceTests(unittest.TestCase):
             self.assertIn("thinnest line", bad.stdout)
             self.assertIn("7 shapes", bad.stdout)
             self.assertIn("text needs a font", bad.stdout)
+            pair = self.run_script(script, str(folder / "round.svg"), "--out", sheet)
+            self.assertNotIn("round.svg:", pair.stdout)
+            self.assertIn("round-small.svg: the thinnest line", pair.stdout)
+            self.assertIn("A &lt;b&gt;", Path(sheet).read_text(encoding="utf-8"))
             self.run_script(script, str(folder / "broken.svg"), "--out", sheet, expected=1)
 
     def test_installer_preflights_all_destinations(self) -> None:

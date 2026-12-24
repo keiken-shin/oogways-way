@@ -29,18 +29,21 @@ def number(raw: str | None) -> float | None:
         return None
 
 
-def drawn(element: ET.Element, stroke: float | None, scale: float, found: list) -> None:
-    """Collect (shape, stroke width in viewBox units) for everything that is painted."""
+def drawn(element: ET.Element, stroke: float | None, fill: str, scale: float, found: list) -> None:
+    """Collect (shape, line width in viewBox units) for everything that is painted."""
     if tag(element) in HIDDEN:
         return
     stroke = number(element.get("stroke-width")) or stroke
+    fill = element.get("fill", fill)
     # Good enough for a hint: a uniform scale(). Other transforms are ignored.
     for factor in re.findall(r"scale\(\s*([\d.]+)", element.get("transform", "")):
         scale *= float(factor)
     if tag(element) in SHAPES:
-        found.append((tag(element), stroke * scale if stroke else None))
+        # A stroke around a filled shape only rounds its corners. It is not a thin line.
+        line = stroke and (fill == "none" or tag(element) in {"line", "polyline"})
+        found.append((tag(element), stroke * scale if line else None))
     for child in element:
-        drawn(child, stroke, scale, found)
+        drawn(child, stroke, fill, scale, found)
 
 
 def check(path: Path, small_mark: bool) -> list[str]:
@@ -54,7 +57,7 @@ def check(path: Path, small_mark: bool) -> list[str]:
     if abs(box[2] - box[3]) > 0.01 * box[2]:
         notes.append("the viewBox is not square")
     found: list = []
-    drawn(root, None, 1.0, found)
+    drawn(root, None, "black", 1.0, found)
     names = [name for name, _ in found]
     # One more than three: an app tile is a shape too.
     if len(found) > 4:
@@ -80,6 +83,15 @@ def picture(source: str, ink: str, size: int) -> str:
     return f'<img alt="" width="{size}" height="{size}" src="data:image/svg+xml;base64,{data}">'
 
 
+def small_of(path: Path) -> Path | None:
+    small = path.with_name(f"{path.stem}-small.svg")
+    return small if small.is_file() else None
+
+
+def words(source: str, name: str) -> str:
+    return next((html.escape(" ".join((e.text or "").split())) for e in ET.fromstring(source) if tag(e) == name), "")
+
+
 def row(path: Path, small: Path | None, ink: str, paper: str) -> str:
     large_source = path.read_text(encoding="utf-8")
     small_source = small.read_text(encoding="utf-8") if small else large_source
@@ -91,7 +103,7 @@ def row(path: Path, small: Path | None, ink: str, paper: str) -> str:
             style = f"width:{size}px;height:{size}px" + (f";background:{ink};border-radius:23%" if tile else "")
             cells.append(f'<figure><span style="{style}">{image}</span><figcaption>{size}</figcaption></figure>')
         lines.append(f'<div class="line" style="background:{back};color:{fore if not tile else ink}"><b>{label}</b>{"".join(cells)}</div>')
-    return f"<section><h2>{html.escape(path.stem)}</h2>{''.join(lines)}</section>"
+    return f"<section><h2>{words(large_source, 'title') or html.escape(path.stem)}</h2><p>{words(large_source, 'desc')}</p>{''.join(lines)}</section>"
 
 
 def color(raw: str) -> str:
@@ -102,23 +114,21 @@ def color(raw: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("logos", nargs="+", type=Path, help="SVG files. currentColor becomes the ink")
-    parser.add_argument("--small", type=Path, help="SVG that replaces the logo up to 32 px. For one logo only")
+    parser.add_argument("logos", nargs="+", type=Path, help="SVG files. NAME-small.svg beside NAME.svg replaces it up to 32 px")
     parser.add_argument("--ink", type=color, default="#202065")
     parser.add_argument("--paper", type=color, default="#faf8f3")
     parser.add_argument("--out", type=Path, default=Path("logo-sheet.html"))
     args = parser.parse_args()
-    if args.small and len(args.logos) > 1:
-        parser.error("--small belongs to one logo, so give only one")
 
     try:
-        for path in [*args.logos, *([args.small] if args.small else [])]:
-            for note in check(path, small_mark=path == args.small):
-                print(f"{path.name}: {note}")
-        rows = "".join(row(path, args.small, args.ink, args.paper) for path in args.logos)
+        for logo in args.logos:
+            for path in filter(None, (logo, small_of(logo))):
+                for note in check(path, small_mark=path != logo):
+                    print(f"{path.name}: {note}")
+        rows = "".join(row(path, small_of(path), args.ink, args.paper) for path in args.logos)
         args.out.write_text(
             '<!doctype html><html lang="en"><meta charset="utf-8"><title>Logo sheet</title><style>'
-            "body{margin:24px;font:13px system-ui;background:#fff;color:#222}h2{margin:28px 0 8px;font-size:18px}"
+            "body{margin:24px;font:13px system-ui;background:#fff;color:#222}h2{margin:28px 0 4px;font-size:18px}p{margin:0 0 10px;max-width:70ch}"
             ".line{display:flex;align-items:center;gap:26px;padding:18px;border:1px solid #ddd;margin-top:-1px}"
             "b{width:44px;font-weight:500}figure{margin:0;text-align:center}figcaption{margin-top:6px;opacity:.6}"
             "span{display:flex;align-items:center;justify-content:center}</style>" + rows + "</html>",
