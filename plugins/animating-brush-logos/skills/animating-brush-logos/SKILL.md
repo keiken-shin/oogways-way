@@ -34,8 +34,12 @@ copy the arrows literally. Offer one idea they did not ask for.
 ## 2. Start from the player
 
 Copy `assets/brush-stage.html` from this skill's folder. It is one file with no dependencies.
-Replace `LOGO` with the strokes and marks of the real SVG, in the same viewBox, and then change
-the beats. Open it in a browser. `?t=1.5` freezes it at that second, `?still` shows the end.
+Replace the SVG inside it with the real one. Mark each path: `data-stroke` for a line the brush
+draws, `data-mark` for a filled mark that appears after it, `data-mark="eye"` for one that opens and
+blinks. Transforms on paths or groups are not supported: put them into the numbers first. The
+player reads the shapes and the place from this SVG, so there is no second copy. Then change the
+beats to fit *this* story. Open it in a browser. `?t=1.5` freezes it at that second, `?still` shows the end. It sends the event `logo-done` when it is
+over, also after a skip. `data-theme="dark"` or `"light"` on `<html>` follows the setting of an app.
 
 It is built on five rules. Keep them when you port it to another stack:
 
@@ -67,12 +71,13 @@ It is built on five rules. Keep them when you port it to another stack:
 - A canvas is decoration (`aria-hidden`). Anything clickable is a real button with a name, and it
   works with the keyboard.
 - Stop drawing when the page is hidden. Scale the canvas for `devicePixelRatio`.
-- When it fails, the static logo is still there.
+- When the script fails, the static logo is still there, because it is in the HTML.
 
 ## 5. Check it
 
 Take screenshots at each beat **and halfway between beats**, in light, dark, and a small
-window. Look at each one. Then prove the ending: compare the last frame with the static logo.
+window. Look at each one. Then prove the ending: compare the last frame *before* the
+real logo takes over, such as `?t=4.69`, with `?still`. After the swap they are equal by definition.
 A good poster frame at every beat is a good sign. A muddle halfway means the move is wrong.
 
 You cannot see rhythm in screenshots. Ask the owner to play it, and say that you judged frames
